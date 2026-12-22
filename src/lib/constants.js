@@ -1,9 +1,12 @@
 /* ================= GOOGLE SHEETS DEFAULT CONFIG =================
- * Optional: Paste your deployed Apps Script Web App URL here so it
- * pre-connects automatically for every BDE, BDM, Accountant & Admin.
+ * Loaded automatically from .env (VITE_GOOGLE_SCRIPT_URL) so the site
+ * connects on every device without asking every time.
+ * On Vercel, add VITE_GOOGLE_SCRIPT_URL in Project Settings → Environment Variables.
  */
-export const DEFAULT_SCRIPT_URL = '';
-export const DEFAULT_API_KEY = '';
+const RAW_ENV_URL = String(import.meta.env.VITE_GOOGLE_SCRIPT_URL || '').trim();
+export const DEFAULT_SCRIPT_URL =
+  RAW_ENV_URL && !RAW_ENV_URL.includes('PASTE_YOUR_FULL_URL_HERE') ? RAW_ENV_URL : '';
+export const DEFAULT_API_KEY = String(import.meta.env.VITE_GOOGLE_API_KEY || '').trim();
 export const POLL_INTERVAL_MS = 10000;
 
 export const STORAGE_KEYS = {

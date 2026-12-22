@@ -296,8 +296,8 @@ export default function App() {
     (async () => {
       const savedAuto = localStorage.getItem(STORAGE_KEYS.auto);
       const initialAuto = savedAuto === null ? true : savedAuto === '1';
-      const initialUrl = norm(localStorage.getItem(STORAGE_KEYS.url) || DEFAULT_SCRIPT_URL);
-      const initialKey = norm(localStorage.getItem(STORAGE_KEYS.key) || DEFAULT_API_KEY);
+      const initialUrl = norm(DEFAULT_SCRIPT_URL || localStorage.getItem(STORAGE_KEYS.url));
+      const initialKey = norm(DEFAULT_SCRIPT_URL ? DEFAULT_API_KEY : localStorage.getItem(STORAGE_KEYS.key) || DEFAULT_API_KEY);
       const savedToken = localStorage.getItem(STORAGE_KEYS.token) || '';
       let savedUser = null;
       try {
