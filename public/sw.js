@@ -1,4 +1,4 @@
-const CACHE = 'echonix-collection-v12-react';
+const CACHE = 'echonix-collection-v13-react';
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
@@ -27,11 +27,18 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   const url = req.url || '';
 
-  // Never intercept non-GET or Google Apps Script API / redirect calls
+  // Never intercept non-GET, Vite dev/HMR, or Google Apps Script API / redirect calls
   if (
     req.method !== 'GET' ||
     url.includes('script.google.com') ||
-    url.includes('script.googleusercontent.com')
+    url.includes('script.googleusercontent.com') ||
+    url.includes('/@vite') ||
+    url.includes('/@react-refresh') ||
+    url.includes('/@id/') ||
+    url.includes('/@fs/') ||
+    url.includes('/node_modules/') ||
+    url.includes('/src/') ||
+    url.includes('token=')
   ) {
     return;
   }
